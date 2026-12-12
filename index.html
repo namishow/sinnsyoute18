@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：後三条新政と院政</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #991b1b 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-crown"></i> 高校日本史探究 プリントNo.18 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>後三条新政と院政 クイズ</span>
+        </h1>
+        <p class="text-purple-100 text-xs md:text-sm mt-1">延久の荘園整理令・記録荘園券契所・白河〜後白河院政・後三年合戦・知行国制・六勝寺・南都北嶺の僧兵強訴を完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-purple-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-scroll"></i><i class="fa-solid fa-torii-gate"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">後三条新政＆院政 マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.18の重要事項（延久の荘園整理令と『愚管抄』・白河院政の開始と治天の君・後三年合戦と奥州藤原氏・院庁下文と北面の武士・八条院領／長講堂領と知行国制・六勝寺と僧兵の強訴）を完全網羅！
+            </p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-4 mb-6 text-left border border-purple-200">
+                <h3 class="font-bold text-purple-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-purple-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 院政の組織・皇室領荘園（八条院領 vs 長講堂領）・南都北嶺比較カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-purple-700 to-rose-600 hover:from-purple-600 hover:to-rose-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-purple-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-purple-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-purple-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-purple-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-purple-700 tracking-wider uppercase">後三条新政と院政 (No.18)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-purple-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-5 mb-5 border border-purple-200">
+                <div class="text-xs text-purple-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-purple-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-purple-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-purple-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント18要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-purple-100/80 text-xs">
+        高校日本史探究 授業プリントNo.18「後三条新政と院政」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-purple-600"></i> 後三条新政と院政（No.18）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント18の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                    <span class="font-bold text-purple-900 block mb-1">📜 1. 後三条天皇の新政（1068〜1072）</span>
+                    <ul class="list-disc list-inside space-y-1 text-purple-950">
+                        <li>宇多天皇以来約170年ぶりに<b>藤原氏を外戚としない天皇</b>として即位。<b>大江匡房</b>ら中下級貴族を登用し、<b>受領層</b>の支持を集める。</li>
+                        <li><b>延久の荘園整理令（1069）</b>：<b>寛徳2年（1045）</b>以降の新立荘園と立券不明の荘園を停止。太政官に<b>記録荘園券契所（記録所）</b>を設置して文書を審査（『<b>愚管抄</b>』に記述）。</li>
+                        <li>結果：<b>摂関家領</b>も整理対象となり天皇権威が回復、国衙領が回復するとともに荘園と公領の境界が確定（<b>荘園公領制</b>の確立）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">👑 2. 院政の仕組みと経済基盤</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>院政の期間</b>：<b>白河院政（1086〜1129）</b>→ <b>鳥羽院政（1129〜1156）</b>→ <b>後白河院政（1158〜1192 ※1179〜80停止）</b>。</li>
+                        <li>天皇家の家長「<b>治天の君</b>」として実権を握り、<b>院庁</b>（院司：別当・年預・判官代）から<b>院宣</b>・<b>院庁下文</b>を発給。側近は<b>院の近臣</b>、警護は<b>北面の武士</b>（白河上皇設置、のち後鳥羽上皇が西面の武士）。</li>
+                        <li><b>皇室領荘園</b>：鳥羽上皇の<b>八条院領</b>（→のち大覚寺統へ）／ 後白河上皇の<b>長講堂領</b>（→のち持明院統へ）。</li>
+                        <li><b>知行国制（院分国）</b>：一国の国司推薦権・収益権を知行国主に与え、目代派遣により国衙領を私領化。成功・重任も盛行。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">⚔️ 3. 後三年合戦と院政期の社会</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>後三年合戦（1083〜1087）</b>：奥州清原氏の内紛（真衡 vs 家衡・清衡）に陸奥守<b>源義家</b>が介入し清衡を支援して平定。朝廷は私戦として恩賞を出さず、義家は私財で報い東国武士との主従関係を強化。<b>藤原清衡</b>が陸奥・出羽押領使となり平泉を拠点に<b>奥州藤原氏</b>（清衡・基衡・秀衡）が繁栄。</li>
+                        <li><b>仏教保護と僧兵の強訴</b>：<b>法勝寺</b>をはじめとする<b>六勝寺</b>の建立、熊野詣・高野詣の盛行。</li>
+                        <li><b>南都北嶺の強訴</b>：<b>南都（興福寺・奈良法師）</b>＝<b>春日神社の神木</b> ／ <b>北嶺（延暦寺・山法師）</b>＝<b>日吉神社の神輿</b>。白河法皇の「<b>三不如意</b>」（賀茂川の水・双六の賽・山法師）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-purple-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.18)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 後三条天皇の新政と人材登用 (No.18)",
+                question: "1068年に即位した「後三条天皇」の政治的立場や人材登用に関する説明として、正しいものはどれか？",
+                correctAnswer: "宇多天皇以来約170年ぶりに藤原氏を外戚としない天皇として即位し、大江匡房ら中下級貴族を登用して受領層の支持を集めた。",
+                dummyAnswers: [
+                    "藤原道長の外孫として即位し、藤原頼通を再び摂政に任命して摂関政治の黄金期を築いた。",
+                    "平清盛を太政大臣に抜擢し、武士による初の武家政権樹立を全面的に支援した。",
+                    "藤原摂関家との対立を避けるため、皇室領荘園をすべて廃止して摂関家へ寄進した。"
+                ],
+                explanation: "後三条天皇（母は三条天皇の皇女・禎子内親王）は、藤原摂関家を外戚としない自由な立場から政治刷新を進め、大江匡房らの学者・中下級貴族を登用し、国司（受領）層の支持を背景に新政を行いました。"
+            },
+            {
+                category: "2. 延久の荘園整理令（1069年） (No.18)",
+                question: "1069年に後三条天皇が出した「延久の荘園整理令」において、原則として停止（没収）の対象とされた新立荘園の基準年はどれか？",
+                correctAnswer: "寛徳2年（1045年）以降に新たに立てられた荘園（および同年以前でも立券不明・国務の妨げとなるもの）",
+                dummyAnswers: [
+                    "延喜2年（902年）以降に新たに立てられた荘園",
+                    "天平15年（743年）の墾田永年私財法以降に開墾されたすべての荘園",
+                    "保元元年（1156年）の保元の乱以降に平氏が没収したすべての荘園"
+                ],
+                explanation: "延久の荘園整理令（1069年）では、後冷泉天皇即位の年である「寛徳2年（1045年）」以降の新立荘園や、それ以前でも証拠書類（公験）が不明確なもの・国務の妨げとなるものを停止対象としました。"
+            },
+            {
+                category: "3. 記録荘園券契所（記録所）と『愚管抄』 (No.18)",
+                question: "延久の荘園整理令を実施するにあたり、全国から荘園の権利証（公験・券契）を提出させて真偽を厳密に審査するために太政官に設置された機関は何か？",
+                correctAnswer: "記録荘園券契所（きろくしょうえんけんけいじょ：記録所）",
+                dummyAnswers: [
+                    "勘解由使（かげゆし）",
+                    "検非違使庁（けびいしちょう）",
+                    "問注所（もんちゅうじょ）"
+                ],
+                explanation: "「記録荘園券契所（記録所）」が設置されたことで、それまで手をつけられなかった藤原頼通ら摂関家領（『愚管抄』にいう「一ノ所ノ御領」）までが審査対象となり、天皇権威が回復しました。"
+            },
+            {
+                category: "4. 延久の荘園整理令の歴史的意義 (No.18)",
+                question: "後三条天皇による延久の荘園整理令と記録荘園券契所の設置がもたらした歴史的意義として、誤っているものはどれか？",
+                correctAnswer: "日本全国のすべての荘園が完全に消滅し、奈良時代と同様の班田収授法が復活した。",
+                dummyAnswers: [
+                    "摂関家領も審査・整理の対象とされたことで、天皇の権威が回復した。",
+                    "不当な荘園が停止されたことで国衙領（公領）が回復し、国司（受領）層の経済的基盤が強化された。",
+                    "正当と認められた荘園の領域（荘域）が公認・確定し、中世の基本的な土地制度である「荘園公領制」が確立した。"
+                ],
+                explanation: "延久の荘園整理令はすべての荘園を廃止したわけではなく、正当な書類をもつ荘園は公認したため、荘園と公領の境界（荘域）が確定し、中世社会を貫く「荘園公領制」の確立につながりました。"
+            },
+            {
+                category: "5. 院政の開始と白河上皇 (No.18)",
+                question: "1086年、天皇親政を継続したのち幼少の堀河天皇に譲位し、太上天皇（上皇・のちに出家して法皇）として政務を後見することで「院政」を開始した人物は誰か？",
+                correctAnswer: "白河天皇（白河上皇・白河法皇）",
+                dummyAnswers: [
+                    "後三条天皇（後三条上皇）",
+                    "鳥羽天皇（鳥羽上皇）",
+                    "後白河天皇（後白河上皇）"
+                ],
+                explanation: "後三条天皇の皇子である「白河天皇」は、在位中（1072〜1086）の天皇親政を経て、1086年に8歳の堀河天皇へ譲位し、上皇（1096年出家後は法皇）として「院政」を開始しました。"
+            },
+            {
+                category: "6. 三代の院政の展開と年代順 (No.18)",
+                question: "11世紀末から12世紀末にかけて展開した3代の上皇による院政の順序と、平清盛によるクーデター（1179年11月）で一時停止された院政の組み合わせとして正しいものはどれか？",
+                correctAnswer: "白河院政（1086〜1129）→ 鳥羽院政（1129〜1156）→ 後白河院政（1158〜1192 ※1179〜1180停止）",
+                dummyAnswers: [
+                    "鳥羽院政（1086〜1129）→ 白河院政（1129〜1156）→ 後三条院政（1158〜1192）",
+                    "白河院政（1086〜1129）→ 崇徳院政（1129〜1156）→ 後鳥羽院政（1158〜1192）",
+                    "後三条院政（1069〜1086）→ 堀河院政（1086〜1129）→ 近衛院政（1129〜1156）"
+                ],
+                explanation: "院政は「白河（1086〜1129）→ 鳥羽（1129〜1156）→ 後白河（1158〜1192）」の3代で展開しました。後白河院政は1179年の治承三年の政変（平清盛のクーデター）により鳥羽殿に幽閉され、1180年まで一時停止されました。"
+            },
+            {
+                category: "7. 後三年合戦（1083〜1087年）の経過 (No.18)",
+                question: "1083〜1087年に東北地方で起きた「後三年合戦」に関する説明として、正しいものはどれか？",
+                correctAnswer: "奥州の清原氏一族の内紛（真衡 vs 家衡・清衡）に陸奥守兼鎮守府将軍の源義家が介入し、藤原清衡と協力して家衡らを滅ぼした。",
+                dummyAnswers: [
+                    "陸奥の安倍頼時・貞任の反乱に対し、源頼義・義家が出羽の豪族清原武則の援助を受けて鎮圧した。",
+                    "平泉の藤原泰衡が源義経を討ったのち、源頼朝が大軍を率いて奥州藤原氏を滅ぼした。",
+                    "下総の平将門が常陸・下野・上野の国府を占拠して「新皇」を名乗り、藤原秀郷らに鎮圧された。"
+                ],
+                explanation: "前九年合戦後に奥州の覇者となった清原氏の内紛（清原真衡 vs 清原家衡・藤原清衡）に、陸奥守の源義家が介入（のち家衡・武衡 vs 義家・清衡）して平定したのが「後三年合戦」です。"
+            },
+            {
+                category: "8. 後三年合戦の結果と東国武士・奥州藤原氏 (No.18)",
+                question: "後三年合戦の戦後処理と、その結果として生じた歴史的展開に関する説明として、誤っているものはどれか？",
+                correctAnswer: "朝廷は源義家の功績を高く評価して巨額の恩賞を与え、義家は直ちに鎌倉に幕府を開いた。",
+                dummyAnswers: [
+                    "朝廷（白河上皇）は後三年合戦を義家の「私戦」とみなして官符を出さず、恩賞を一切与えなかった。",
+                    "源義家は朝廷の代わりに私財を投じて従軍した武士たちに恩賞を与え、東国武士との主従関係を大きく強化した。",
+                    "清原氏の遺領を継承した藤原清衡は陸奥・出羽押領使となり、平泉を拠点に奥州藤原氏（清衡・基衡・秀衡）の繁栄を築いた。"
+                ],
+                explanation: "朝廷が後三年合戦を「私戦」として恩賞を出さなかったため、源義家が私財で武士たちに報いたことが、源氏と東国武士団の強い主従関係（のちの鎌倉幕府の基盤）を生みました。"
+            },
+            {
+                category: "9. 院政の権力構造と「治天の君」 (No.18)",
+                question: "院政期において、上皇（法皇）が幼少・若年の天皇の父や祖父（天皇家の家長）として国政の実権を掌握し、絶対的な権力を振るう立場を何と呼んだか？",
+                correctAnswer: "治天の君（ちてんのきみ）",
+                dummyAnswers: [
+                    "則闕の官（そっけつのかん）",
+                    "氏長者（うじのちょうじゃ）",
+                    "征夷大将軍（せいいたいしょうぐん）"
+                ],
+                explanation: "院政では、律令制の官職（太政大臣・摂政・関白など）に就くのではなく、天皇家の家長（父権・家長権）である「治天の君」として国政の最高決定権を握りました。"
+            },
+            {
+                category: "10. 院庁・院司と発給文書（院宣・院庁下文） (No.18)",
+                question: "院（上皇）の政務機関として置かれた役所とその職員、および院から出された命令文書の名称の組み合わせとして正しいものはどれか？",
+                correctAnswer: "役所：院庁（いんのちょう） ／ 職員：院司（別当・年預・判官代） ／ 命令文書：院宣・院庁下文",
+                dummyAnswers: [
+                    "役所：蔵人所（くろうどどころ） ／ 職員：蔵人頭 ／ 命令文書：宣旨・太政官符",
+                    "役所：政所（まんどころ） ／ 職員：執権・連署 ／ 命令文書：御教書・下知状",
+                    "役所：記録所（きろくじょ） ／ 職員：在庁官人 ／ 命令文書：綸旨・口宣案"
+                ],
+                explanation: "院の政庁である「院庁（いんのちょう）」には「院司（いんし：別当・年預・判官代など）」が置かれ、院の近臣を通じて出される命令文書「院宣（いんぜん）」や、院庁から正式に出される「院庁下文（いんのちょうくだしぶみ）」が国政を動かしました。"
+            },
+            {
+                category: "11. 院の近臣と「北面の武士」 (No.18)",
+                question: "院政を支えた側近貴族や受領層と、11世紀末に白河上皇が院（御所）の警護のために設置した直属の武力組織の組み合わせとして正しいものはどれか？",
+                correctAnswer: "側近：院の近臣（受領や乳母の一族など） ／ 警護武士：北面の武士（ほくめんのぶし）",
+                dummyAnswers: [
+                    "側近：御家人（ごけにん） ／ 警護武士：滝口の武者（たきぐちのむしゃ）",
+                    "側近：公卿（くぎょう） ／ 警護武士：京都大番役（きょうとおおばんやく）",
+                    "側近：目代（もくだい） ／ 警護武士：健児（こんでい）"
+                ],
+                explanation: "白河上皇は、乳母（めのと）の一族や経済力をもつ受領層を「院の近臣」として重用し、さらに11世紀末に院御所の北面に詰めて警護にあたる「北面の武士」を新設し、源氏や平氏（平正盛・忠盛ら）を登用しました。"
+            },
+            {
+                category: "12. 皇室領荘園（八条院領・長講堂領） (No.18)",
+                question: "院政期には権勢を誇る上皇のもとへ全国から荘園の寄進が集中し、巨大な皇室領荘園群が形成された。次の2つの荘園群の伝領関係として正しいものはどれか？",
+                correctAnswer: "鳥羽上皇の「八条院領」→（鎌倉時代）大覚寺統 ／ 後白河上皇の「長講堂領」→（鎌倉時代）持明院統",
+                dummyAnswers: [
+                    "鳥羽上皇の「長講堂領」→（鎌倉時代）大覚寺統 ／ 後白河上皇の「八条院領」→（鎌倉時代）持明院統",
+                    "白河上皇の「殿下渡領」→（鎌倉時代）摂関家 ／ 後三条天皇の「官省符荘」→（鎌倉時代）鎌倉幕府",
+                    "鳥羽上皇の「八条院領」→（鎌倉時代）六波羅探題 ／ 後白河上皇の「長講堂領」→（鎌倉時代）奥州藤原氏"
+                ],
+                explanation: "鳥羽上皇（および皇女八条院）が集積した「八条院領」はのちの大覚寺統（後醍醐天皇の系統）へ、後白河上皇が集積した「長講堂領」はのちの持明院統へ継承され、皇室最大の経済基盤となりました。"
+            },
+            {
+                category: "13. 知行国制と院分国 (No.18)",
+                question: "院政期に普及した「知行国制（ちぎょうこくせい）」および「院分国（いんぶんこく）」の仕組みに関する説明として、誤っているものはどれか？",
+                correctAnswer: "知行国主は自らが必ず現地（任国）へ赴任し、農業指導や裁判を直接行う義務を負った。",
+                dummyAnswers: [
+                    "院や有力貴族・寺社（知行国主）に特定の1国の国司推薦権と国衙領の収益権が与えられた。",
+                    "知行国主は自分の子や近親者を国司（守）に推薦し、現地には私的な代官である「目代（もくだい）」を派遣して支配した。",
+                    "院自身が知行国主となる国は「院分国」と呼ばれ、知行国制の普及により国衙領の私領化や成功・重任が盛行した。"
+                ],
+                explanation: "知行国主（上皇・上級貴族・大寺社）や推薦された国司は都に留まる（遥任）のが一般的であり、現地（国衙・留守所）には自分の家臣である「目代（もくだい）」を派遣して実務・徴税を行わせました。"
+            },
+            {
+                category: "14. 院政期の仏教保護と「六勝寺」 (No.18)",
+                question: "白河上皇（法皇）ら院政期の上皇が熱心に仏教を保護し、京都の白河の地に造営した6つの御願寺の総称と、その最初（白河天皇発願）の寺院名の組み合わせとして正しいものはどれか？",
+                correctAnswer: "総称：六勝寺（りくしょうじ） ／ 最初の寺院：法勝寺（ほっしょうじ）",
+                dummyAnswers: [
+                    "総称：南都七大寺（なんとしちだいじ） ／ 最初の寺院：東大寺（とうだいじ）",
+                    "総称：五山十刹（ござんじっさつ） ／ 最初の寺院：天龍寺（てんりゅうじ）",
+                    "総称：天下三戒壇（てんかさんかいだん） ／ 最初の寺院：唐招提寺（とうしょうだいじ）"
+                ],
+                explanation: "院政期には造寺・造仏や熊野詣・高野詣が盛んになり、白河天皇発願の「法勝寺（ほっしょうじ）」をはじめ、尊勝寺・最勝寺・円勝寺・成勝寺・延勝寺と「勝」の字がつく6つの御願寺（六勝寺）が建立されました。"
+            },
+            {
+                category: "15. 南都北嶺と僧兵の強訴 (No.18)",
+                question: "院政期に広大な荘園を背景として武力（僧兵）を蓄え、朝廷や院に要求を突きつける「強訴（ごうそ）」を繰り返した「南都北嶺」の組み合わせとして正しいものはどれか？",
+                correctAnswer: "南都：奈良の興福寺（奈良法師・春日神社の神木を奉じる） ／ 北嶺：比叡山延暦寺（山法師・日吉神社の神輿を奉じる）",
+                dummyAnswers: [
+                    "南都：高野山金剛峯寺（山法師・日吉神社の神輿） ／ 北嶺：東大寺（奈良法師・春日神社の神木）",
+                    "南都：園城寺（寺法師・八幡神社の神輿） ／ 北嶺：仁和寺（高野聖・厳島神社の神木）",
+                    "南都：平泉中尊寺（平泉法師・熊野神社の神輿） ／ 北嶺：宇治平等院（宇治法師・伊勢神宮の神木）"
+                ],
+                explanation: "入試頻出のセットです！南都＝「興福寺（奈良法師）」が氏社である「春日神社の神木（しんぼく）」を掲げて強訴し、北嶺＝「比叡山延暦寺（山法師）」が鎮守社である「日吉（ひえ）神社の神輿（しんよ）」を担いで強訴しました。"
+            },
+            {
+                category: "16. 白河法皇の「三不如意」 (No.18)",
+                question: "絶大な権力を誇った白河法皇でさえ自分の思い通りにならないものとして嘆いたとされる「三不如意（さんのふにょい）」の3つとして正しいものはどれか？",
+                correctAnswer: "賀茂川の水（洪水）・双六の賽（さいころの目）・山法師（比叡山延暦寺の僧兵）",
+                dummyAnswers: [
+                    "淀川の水・囲碁の石・奈良法師（興福寺の僧兵）",
+                    "琵琶湖の水・和歌の題・北面の武士",
+                    "宇治川の水・蹴鞠の球・院の近臣"
+                ],
+                explanation: "『平家物語』に記された白河法皇の言葉で、「賀茂川の水（たびたび氾濫する水害）・双六の賽（博打のさいころの目）・山法師（比叡山延暦寺の僧兵）」の3つだけは意のままにならない（三不如意）と嘆きました。"
+            },
+            {
+                category: "17. 天台宗内部の対立（山門と寺門） (No.18)",
+                question: "平安中期以降、天台宗内部の勢力争いによって分裂した2つの門流と、それぞれの拠点寺院・祖師の組み合わせとして正しいものはどれか？",
+                correctAnswer: "山門派：比叡山延暦寺（円仁の門流） ／ 寺門派：園城寺＝三井寺（円珍の門流）",
+                dummyAnswers: [
+                    "山門派：園城寺＝三井寺（円珍の門流） ／ 寺門派：比叡山延暦寺（円仁の門流）",
+                    "山門派：高野山金剛峯寺（空海の門流） ／ 寺門派：教王護国寺＝東寺（最澄の門流）",
+                    "山門派：興福寺（鑑真の門流） ／ 寺門派：薬師寺（行基の門流）"
+                ],
+                explanation: "天台宗は10世紀末に円仁の門流である比叡山延暦寺（山門派）と、円珍の門流である園城寺＝三井寺（寺門派）に分裂し、院政期には互いの寺院を焼き討ちするほどの激しい抗争を繰り広げました。"
+            },
+            {
+                category: "18. 僧兵の鎮圧と武士の台頭 (No.18)",
+                question: "南都北嶺の僧兵による強訴や武力抗争が激化するなか、院政政権がとった軍事的対応と、それがもたらした歴史的結果として最も適切なものはどれか？",
+                correctAnswer: "院は神罰を恐れる貴族に代わり、北面の武士に登用した源氏や平氏の武力を利用して僧兵を鎮圧したため、武士の政治的地位が急速に高まった。",
+                dummyAnswers: [
+                    "院は律令制の軍団制と防人制を復活させ、農民兵のみで僧兵をすべて解散させた。",
+                    "院は南都北嶺の僧兵をすべて北面の武士に編入し、源氏と平氏をすべて地方へ追放した。",
+                    "院は宋から傭兵部隊を輸入して京都の警備にあたらせたため、日本の武士は急速に衰退した。"
+                ],
+                explanation: "神木や神輿を奉じる僧兵に対して貴族たちは神罰を恐れて手を出せませんでしたが、院は北面の武士などに組織した源氏・平氏の武力を用いて鎮圧させたため、やがて武士が中央政界で不可欠な存在へと成長しました。"
+            },
+            {
+                category: "19. 史料読解：『愚管抄』と延久の記録所 (No.18)",
+                question: "史料『愚管抄』に「コノ後三条院ノ御時、……延久ノ記録所トテハジメテヲカレタリケルハ、諸国七道ノ所領ノ宣旨・官符モナクテ公田ヲカスムル事、一天四海ノ巨害ナリトキコシメシツメテアリケルハ、スナハチ宇治殿ノ時、一ノ所ノ御領御領トノミイヒテ、庄園諸国ニミチテ受領ノツトメタヘガタシナドイフヲ」とある。「宇治殿」および「一ノ所」が指す人物・家柄の組み合わせとして正しいものはどれか？",
+                correctAnswer: "宇治殿：藤原頼通 ／ 一ノ所：藤原摂関家",
+                dummyAnswers: [
+                    "宇治殿：藤原道長 ／ 一ノ所：奥州藤原氏",
+                    "宇治殿：白河上皇 ／ 一ノ所：院庁（治天の君）",
+                    "宇治殿：平清盛 ／ 一ノ所：伊勢平氏"
+                ],
+                explanation: "「宇治殿」は宇治平等院を建立した関白・藤原頼通、「一ノ所」は摂政・関白の家である藤原摂関家を指します。頼通の時代に摂関家領が全国に拡大して国司（受領）の徴税が困難になったため、後三条天皇が記録所を設けて整理に乗り出した様子が記されています。"
+            },
+            {
+                category: "20. 後三条新政〜院政期の総合理解 (No.18)",
+                question: "11世紀後半から12世紀にかけての政治・社会の変化（後三条新政〜院政期）をまとめた次の記述のうち、誤っているものはどれか？",
+                correctAnswer: "白河上皇が院政を開始すると、藤原摂関家が再び天皇の外戚となって院庁のすべての実権を奪い返した。",
+                dummyAnswers: [
+                    "後三条天皇は摂関家を外戚としない立場から延久の荘園整理令を発布し、記録荘園券契所を設けて天皇権威を回復した。",
+                    "白河上皇は譲位後も「治天の君」として院庁から院宣・院庁下文を出し、院の近臣や北面の武士を重用して専制的な政治を行った。",
+                    "皇室領荘園（八条院領・長講堂領）や知行国制（院分国）が拡大する一方、南都北嶺の僧兵の強訴の鎮圧を通じて源氏・平氏が台頭した。"
+                ],
+                explanation: "院政期には、天皇の母方が藤原摂関家ではなく上皇の近臣（閑院流藤原氏や村上源氏など）から選ばれるようになり、摂関家は国政の実権を失って儀礼的な存在へと後退しました。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-purple-50 hover:border-purple-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-purple-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-purple-50', 'hover:border-purple-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：後三条新政＆院政完全制覇マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！延久の荘園整理令・記録荘園券契所・白河〜後白河院政・後三年合戦・知行国制・六勝寺・南都北嶺の僧兵強訴まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-purple-100 text-purple-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！後三条天皇の政治刷新と院政期の仕組み・社会状況がしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント18要点まとめ」ボタンから、八条院領と長講堂領の継承先や南都北嶺の神木・神輿の組み合わせを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.18をもう一度チェック！後三条天皇の新政→院政の仕組みと後三年合戦→知行国制・皇室領荘園→六勝寺と僧兵の強訴の順に整理して再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
